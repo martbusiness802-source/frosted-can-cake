@@ -247,7 +247,8 @@ footer em{font-family:"Playfair Display",serif;font-style:italic;letter-spacing:
   .pack-top{top:11vh}
   .ghost{font-size:24vw}
   .ghost.hero{font-size:19vw;top:27%}
-  #decor{background:linear-gradient(180deg,#3a060d 0%,#5c0b17 34%,rgba(92,11,23,.55) 46%,rgba(92,11,23,0) 56%) top/100% 100% no-repeat,url(assets/accueil-decor-mobile-v8.jpg) center bottom/125% auto no-repeat #5c0b17}
+  #decor{background:linear-gradient(180deg,#3a060d 0%,#5c0b17 45%,#4a0812 100%)}
+  #decor::before{content:"";position:absolute;bottom:0;left:-12.5%;width:125%;aspect-ratio:1012/941;background:url(assets/accueil-decor-mobile-v8.jpg) center/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 32%);mask-image:linear-gradient(180deg,transparent 0%,#000 32%)}
   .hero-bottom .tag::before,.hero-bottom .tag::after{display:none}
   .cta{padding:10px 14px;font-size:13px}
 }
@@ -907,7 +908,7 @@ function buildScroll(){
   if (mode === 'mob') {
     // téléphone : même mouvement de côté que sur PC (côté repris des poses PC), calé sur la largeur visible
     const hw = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 9.5 * (innerWidth / innerHeight);
-    const sz = Math.min(.78, hw * .54);
+    const sz = Math.min(.74, hw * .5);
     P = P.map((p, i) => (i >= 1 && i <= 6) ? { ...p, px: Math.sign(POSES.desk[i].px) * hw * .44, py: 0, s: sz, cx: 0, tx: 0 } : p);
   }
   Object.assign(state, P[0]);
@@ -1009,7 +1010,7 @@ function loop(){
   main.position.set(s.px, s.py + bob, 0);
   main.rotation.set(s.rx + mouse.sy * .1, 0, s.rz - mouse.sx * .05);
   main.scale.setScalar(s.s);
-  main.userData.spin.rotation.y = angle + flourish.v + mouse.sx * .35 + Math.atan2(-(s.px - s.cx), s.cz);
+  main.userData.spin.rotation.y = angle + flourish.v + mouse.sx * .35 + Math.atan2(-(s.px - s.cx), s.cz) * 1.7;
   main.userData.shadow.material.opacity = .8 * (1 - Math.min(1, Math.abs(s.rx) * .9));
 
   // pack
